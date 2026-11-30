@@ -147,6 +147,7 @@ async function main() {
     }
   }
 
+  
   console.log(`\nDone. Imported ${imported}, skipped ${skipped} (already imported), failed ${failed.length}.`);
 
   writeReport(importedRows, failed);
