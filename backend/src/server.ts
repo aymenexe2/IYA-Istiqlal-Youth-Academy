@@ -29,13 +29,21 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const corsOrigins = [
+  'http://localhost:5173',
+  'http://localhost:8080',
+  'https://iya-istiqlal-youth-academy.vercel.app',
+  'https://iya741.vercel.app',
+  process.env.CORS_ORIGIN,
+  process.env.FRONTEND_URL
+].filter((origin): origin is string => Boolean(origin));
 
 // Middleware
 app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" }
 }));
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:8080', 'https://iya-istiqlal-youth-academy.vercel.app'],
+  origin: corsOrigins,
   credentials: true
 }));
 app.use(express.json({ limit: '20mb' }));
